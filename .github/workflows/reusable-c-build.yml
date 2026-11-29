@@ -1,3 +1,4 @@
+
 name: Reusable C Build
 
 on:
@@ -5,22 +6,25 @@ on:
 
 jobs:
   build:
-    name: Build Platform Library
-    runs-on: platform
+    name: Build and Test C Project
+    runs-on: [self-hosted, Linux, X64, platform]
 
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Show repository
+      - name: Show repository information
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
           echo "Workspace: $GITHUB_WORKSPACE"
+          echo "Runner: $RUNNER_NAME"
 
-      - name: Build Platform Library
-        run: |
-          make clean
-          make build
-      
-      - name: Run testing
+      - name: Clean
+        run: make clean
+
+      - name: Build
+        run: make build
+
+      - name: Unit Test
         run: make test
