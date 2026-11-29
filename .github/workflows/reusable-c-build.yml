@@ -18,4 +18,8 @@ jobs:
           echo "Workspace: $GITHUB_WORKSPACE"
 
       - name: Build Platform Library
+        run: make clean
         run: make build
+      
+      - name: Run testing
+        run: make test
