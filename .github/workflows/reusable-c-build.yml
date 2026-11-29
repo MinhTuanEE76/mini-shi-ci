@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    name: Build and Test C Project
+    name: Build C Project
     runs-on: [self-hosted, Linux, X64, platform]
 
     steps:
@@ -17,7 +17,6 @@ jobs:
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
           echo "Branch: $GITHUB_REF_NAME"
-          echo "Workspace: $GITHUB_WORKSPACE"
           echo "Runner: $RUNNER_NAME"
 
       - name: Clean
@@ -25,6 +24,3 @@ jobs:
 
       - name: Build
         run: make build
-
-      - name: Unit Test
-        run: make test

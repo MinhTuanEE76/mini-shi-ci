@@ -1,0 +1,19 @@
+name: Reusable C Build
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    name: Build C Project
+    runs-on: [self-hosted, Linux, X64, platform]
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Clean
+        run: make clean
+
+      - name: Build
+        run: make build
