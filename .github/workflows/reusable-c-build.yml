@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     name: Build Platform Library
-    runs-on: ubuntu-latest
+    runs-on: platform
 
     steps:
       - name: Checkout source code
